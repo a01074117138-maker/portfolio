@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이준희 | 경영학 & 디지털 비즈니스 포트폴리오</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --accent: #0f172a;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-sub: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* 상단 히어로 섹션 */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 42px 38px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.04rem;
+      color: #cbd5e1;
+      max-width: 700px;
+      margin-bottom: 20px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: rgba(37, 99, 235, 0.35);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #eff6ff;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    /* 요약 스트립 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* 공통 섹션 카드 */
+    .section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px 32px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* 2단 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .info-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .info-box h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .info-box p, .info-box li {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+    }
+
+    .info-box ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .info-box li {
+      margin-bottom: 6px;
+    }
+
+    /* 필터 버튼 */
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary-light);
+      color: #ffffff;
+      border-color: var(--primary-light);
+    }
+
+    .project-card {
+      border-left: 4px solid var(--primary-light);
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateX(4px);
+    }
+
+    .project-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary-light);
+      margin-bottom: 4px;
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .project-card p {
+      font-size: 0.94rem;
+      color: var(--text-sub);
+    }
+
+    /* 인터랙티브 확인 영역 */
+    .cta-box {
+      text-align: center;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .cta-btn {
+      margin-top: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cta-btn:hover {
+      background: var(--primary-light);
+    }
+
+    #status-msg {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.88rem;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 30px 22px;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .section {
+        padding: 22px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. 상단 프로필 배너 -->
+    <header class="hero">
+      <span class="hero-badge">가톨릭대학교 성심교정 경영학과 · 2026 Portfolio</span>
+      <h1>이준희</h1>
+      <p>
+        재무·운영·국제비즈니스 이해와 데이터·AI 활용 역량을 바탕으로 실질적인 문제 해결을 추구하는 경영학과 학생입니다.
+        팀 리더십과 꾸준한 자기관리 루틴을 통해 맡은 과업을 끝까지 완수합니다.
+      </p>
+      <div class="tag-list">
+        <span class="tag">#경영학전공</span>
+        <span class="tag">#경영정보론_MIS</span>
+        <span class="tag">#국제경영_회계_생산운영</span>
+        <span class="tag">#컴활1급_준비중</span>
+        <span class="tag">#팀프로젝트_리더십</span>
+      </div>
+    </header>
+
+    <!-- 2. 핵심 요약 카드 -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">전공 트랙</div>
+        <div class="stat-value">경영학과 (MIS · 국제 · 회계)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">협업 경험</div>
+        <div class="stat-value">5인 팀장 · 발표 및 기획</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">데이터 실무 역량</div>
+        <div class="stat-value">컴활 2급 응시 · 1급 준비</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">웹 배포 구성</div>
+        <div class="stat-value">HTML/CSS/JS · GitHub · Pages</div>
+      </div>
+    </section>
+
+    <!-- 3. 핵심 역량 및 학업 배경 -->
+    <section class="section">
+      <h2 class="section-title">핵심 역량 및 학업 배경</h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>전공 및 데이터·AI 활용 역량</h3>
+          <ul>
+            <li><strong>주요 경영 교과:</strong> 경영정보론, 국제경영론, 회계학원론, 생산운영관리, 마케팅을 통해 기업의 정보·재무·운영·글로벌 관점 학습</li>
+            <li><strong>데이터 및 OA 역량:</strong> 컴퓨터활용능력 2급 필기 응시 및 컴퓨터활용능력 1급 준비를 통한 스프레드시트·데이터 처리 역량 강화</li>
+            <li><strong>AI 및 웹 배포:</strong> 생성형 AI 리서치와 HTML/CSS/JS 작성, GitHub 저장소 관리 및 Cloudflare Pages 배포 경험</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>협업 태도 및 자기관리</h3>
+          <ul>
+            <li><strong>팀 리더십과 조율:</strong> 5인 팀 프로젝트 팀장으로서 일정 관리, 역할 배분, 발표 구성 총괄</li>
+            <li><strong>지속 가능한 실행력:</strong> 웨이트 트레이닝, 주짓수, 복싱, 러닝을 병행하며 다진 체력과 집중력</li>
+            <li><strong>장기 커리어 비전:</strong> 기업 실무 경험을 쌓아 조직 운영과 비즈니스 실행력을 고도화하는 목표</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 주요 프로젝트 (JavaScript 필터링 기능 포함) -->
+    <section class="section">
+      <div class="section-title">
+        <span>주요 프로젝트 및 활동</span>
+        <div class="filter-group">
+          <button class="filter-btn active" onclick="filterProjects('all', this)">전체</button>
+          <button class="filter-btn" onclick="filterProjects('team', this)">전공·팀프로젝트</button>
+          <button class="filter-btn" onclick="filterProjects('data', this)">데이터·AI활용</button>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="data team">
+        <div class="project-meta">2026년 2학기 · 5인 팀 리더 · AI 활용 및 발표</div>
+        <h3>인터랙티브 퀴즈 기반 팀 발표 및 AI 활용 보고서</h3>
+        <p>
+          5인 팀의 팀장을 맡아 주제 구조화부터 청중 참여형 퀴즈 기획, 생성형 AI 활용 과정 분석 보고서 작성까지 이끌며 높은 참여도와 전달력을 확보했습니다.
+        </p>
+      </div>
+
+      <div class="project-card" data-category="team">
+        <div class="project-meta">2026년 1학기 · 경영학과 전공 프로젝트</div>
+        <h3>기업 경영 환경 및 시장 전략 사례 분석</h3>
+        <p>
+          주요 기업의 시장 포지셔닝과 운영 구조를 분석하고, 핵심 시사점을 도출해 팀 발표 자료로 정리했습니다.
+        </p>
+      </div>
+
+      <div class="project-card" data-category="team">
+        <div class="project-meta">2026년 1학기 · 키스톤 디자인 팀 프로젝트</div>
+        <h3>1020 세대 MBTI 낙인 현상 문제 정의 및 해결안 도출</h3>
+        <p>
+          청년 세대의 성격 유형 고정관념과 낙인 문제를 조사하고, 실천 가능한 인식 개선 방안을 팀 보고서와 발표로 제안했습니다.
+        </p>
+      </div>
+
+      <div class="project-card" data-category="data">
+        <div class="project-meta">2026년 2학기 · 경영정보론 실습</div>
+        <h3>개인 웹 포트폴리오 제작 및 클라우드 배포</h3>
+        <p>
+          HTML/CSS/JavaScript 기반 반응형 포트폴리오를 구현하고, GitHub 저장소 업로드와 Cloudflare Pages 연동을 통해 웹상에서 접근 가능하도록 배포했습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. 인터랙티브 확인 영역 -->
+    <section class="section">
+      <div class="cta-box">
+        <h3>경영정보론 포트폴리오 배포 확인</h3>
+        <p>GitHub 저장소 연동 및 Cloudflare Pages 환경에서 정상 동작하도록 제작되었습니다.</p>
+        <button class="cta-btn" onclick="showGreeting()">포트폴리오 핵심 요약 보기</button>
+        <p id="status-msg"></p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 이준희 · 가톨릭대학교 성심교정 경영학과 · 경영정보론 포트폴리오 과제</p>
+    </footer>
+  </div>
+
+  <script>
+    function filterProjects(category, btn) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach(card => {
+        const cardCategories = card.getAttribute('data-category');
+        if (category === 'all' || cardCategories.includes(category)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function showGreeting() {
+      const msg = document.getElementById('status-msg');
+      msg.textContent = "경영학적 분석력 + 데이터·AI 활용 역량 + 끝까지 밀어붙이는 실행력을 갖춘 이준희의 포트폴리오입니다.";
+    }
+  </script>
+</body>
+</html>
